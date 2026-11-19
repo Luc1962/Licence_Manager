@@ -58,6 +58,7 @@
     <Reference Include="System.Management" />
     <Reference Include="System.Net" />
     <Reference Include="System.Security" />
+    <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
     <Reference Include="System.Core" />
@@ -84,6 +85,9 @@
     </Compile>
     <Compile Include="Frm_License.Designer.vb">
       <DependentUpon>Frm_License.vb</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm_Essai.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="LicenseScattered.vb" />

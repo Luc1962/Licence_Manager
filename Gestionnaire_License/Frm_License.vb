@@ -60,10 +60,31 @@ Public Class Frm_License
         GrpGarmin.Visible = RadGarmin.Checked
         ' Resize form based on selection
         If RadGarmin.Checked Then
-            Me.ClientSize = New System.Drawing.Size(389, 470)
+            Me.ClientSize = New System.Drawing.Size(389, 470 + DecalageEssai)
         Else
-            Me.ClientSize = New System.Drawing.Size(389, 280)
+            Me.ClientSize = New System.Drawing.Size(389, 280 + DecalageEssai)
         End If
+    End Sub
+
+    ' Bouton « Licence d'essai » (serveur de licences, comme Stripe), ajouté sous « Licence corporative ».
+    Private Const DecalageEssai As Integer = 40
+    Private WithEvents ButEssai As Button
+
+    Private Sub AjouterBoutonEssai()
+        ButEssai = New Button() With {
+            .Text = "Licence d'essai 30 jours (serveur)",
+            .Location = New System.Drawing.Point(ButLicCorpo.Left, ButLicCorpo.Bottom + 6),
+            .Size = ButLicCorpo.Size,
+            .Font = ButLicCorpo.Font
+        }
+        Me.Controls.Add(ButEssai)
+        GrpGarmin.Top += DecalageEssai
+    End Sub
+
+    Private Sub ButEssai_Click(sender As Object, e As EventArgs) Handles ButEssai.Click
+        Using f As New Frm_Essai()
+            f.ShowDialog(Me)
+        End Using
     End Sub
 
     Private Sub ChkPermanent_CheckedChanged(sender As Object, e As EventArgs) Handles ChkPermanent.CheckedChanged
@@ -92,7 +113,8 @@ Public Class Frm_License
         ' Start compact, Garmin panel hidden
         GrpGarmin.Visible = False
         DtpExpiry.Enabled = Not ChkPermanent.Checked
-        Me.ClientSize = New System.Drawing.Size(389, 280)
+        AjouterBoutonEssai()
+        Me.ClientSize = New System.Drawing.Size(389, 280 + DecalageEssai)
     End Sub
 
     Private Sub ButLicCorpo_Click(sender As Object, e As EventArgs) Handles ButLicCorpo.Click
